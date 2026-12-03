@@ -1,23 +1,3 @@
-"""
-Árvore Binária de Busca (ABB)
------------------------------
-Base: código desenvolvido em sala de aula (aula de 05/11) -- classes Node e
-BinaryTree com os métodos insert, insertRecursive e isEmpty.
-
-Correções feitas no código da aula:
-  - isEmpty() agora tem `return` (antes devolvia sempre None);
-  - `current.left` / `current.right` -> `currentNode.left` / `currentNode.right`;
-  - `currentNode.Right` -> `currentNode.right` (com R maiúsculo criava outro atributo);
-  - a chamada recursiva da direita usava `self.insert(...)` -> `self.insertRecursive(...)`.
-
-Extensões feitas para o trabalho final:
-  - busca (search), percursos (pré-ordem, em ordem, pós-ordem),
-    altura, tamanho, mínimo, máximo, remoção e impressão da árvore.
-
-Regra da ABB: valores MENORES ficam à ESQUERDA, MAIORES (ou iguais) à DIREITA.
-"""
-
-
 class Node:
     """Nó da árvore: guarda o dado (chave), uma informação extra e os dois filhos."""
 
@@ -164,26 +144,13 @@ class BinaryTree:
             currentNode = currentNode.right
         return currentNode.data
 
-    # ------------------------------------------------------------------
-    # REMOÇÃO
-    # ------------------------------------------------------------------
     def remove(self, data):
         """Remove o nó com `data`. Retorna True se removeu, False se não achou."""
         self.root, removed = self.removeRecursive(self.root, data)
         return removed
 
     def removeRecursive(self, currentNode, data):
-        """
-        Devolve (nova raiz desta subárvore, removeu?).
-
-        Casos tratados:
-          1) Nó não encontrado (chegou em None).
-          2) Nó é folha (sem filhos) -> simplesmente sai da árvore.
-          3) Nó tem um filho só -> o filho ocupa o lugar dele.
-          4) Nó tem dois filhos -> é substituído pelo SUCESSOR
-             (menor valor da subárvore direita), que depois é removido de lá.
-        """
-        # Caso 1
+       
         if currentNode is None:
             return None, False
 
